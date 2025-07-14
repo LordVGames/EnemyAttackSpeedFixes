@@ -1,4 +1,5 @@
 using BepInEx;
+using MiscFixes.Modules;
 using RoR2;
 
 namespace EnemyAttackSpeedFixes
@@ -10,17 +11,24 @@ namespace EnemyAttackSpeedFixes
         public const string PluginGUID = PluginAuthor + "." + PluginName;
         public const string PluginAuthor = "LordVGames";
         public const string PluginName = "EnemyAttackSpeedFixes";
-        public const string PluginVersion = "1.3.1";
+        public const string PluginVersion = "1.4.0";
         public void Awake()
         {
             PluginInfo = Info;
             Log.Init(Logger);
+            ConfigOptions.BindConfigOptions(Config);
+            Config.WipeConfig();
             //ModAssets.Init();
 
-            Main.StoneGolem.SetupILHooks();
-            Main.StoneTitan.SetupILHooks();
-            Main.Parent.SetupILHooks();
-            Main.Mithrix.SetupILHooks();
+            Fixes.StoneGolem.SetupILHooks();
+            Fixes.StoneTitan.SetupILHooks();
+            Fixes.Parent.SetupILHooks();
+            Fixes.Mithrix.SetupILHooks();
+
+            if (ConfigOptions.EnableTemplarAttackSpeedNerf.Value)
+            {
+                NotReallyFixes.ClayTemplar.SetupILHooks();
+            }
         }
     }
 }

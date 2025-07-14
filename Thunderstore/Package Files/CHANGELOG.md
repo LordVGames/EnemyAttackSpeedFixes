@@ -1,3 +1,8 @@
+## 1.4.0
+
+- Added a config option to make the templar minigun get half of the attack speed boost it would normally get (**disabled by default**)
+- - Both friendly templars and enemy templars, when given some attack speed, become insanely strong. This should make templars with attack speed not stupid to fight against/fight with.
+
 ## 1.3.1
 
 - forgor readme

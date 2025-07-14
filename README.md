@@ -11,7 +11,10 @@ This fixes a few enemy attacks not scaling with attack speed:
 - Parent's ground slam attack
 - Mithrix's hammer slam
 
-Weirdly enough in vanilla the sound for some of these attacks still scale with attack speed even though the attack itself doesn't, so these likely weren't intentional.
+Weirdly enough in vanilla the sound for some of these attacks still scale with attack speed even though the attack itself doesn't, so some of these attacks not actually scaling with attack speed probably wasn't intentional.
+
+This mod also has a change that isn't really a *fix* as much as it is a balance change:
+- Halve the effect of attack speed boosts for the Clay Templar's minigun (**off by default**)
 
 ## Before
 
