@@ -1,3 +1,15 @@
+## 1.5.1
+
+- Fixed for RoR2 1.5.1
+
+## 1.5.0
+
+- Added config option to make the lunar wisp shard attack duration not lower with attack speed (off by default)
+- - In vanilla how fast it fires already scales with attack speed, but the duration goes down with attack speed as well
+- Added config option to halve the attack speed gains for the lunar wisp shard attack in case the above option is too evil (also off by default)
+- Added config option to make the stone titan laser damage not lower with attack speed (off by default)
+- Fixed NRE error(s)
+
 ## 1.4.0
 
 - Added a config option to make the templar minigun get half of the attack speed boost it would normally get (**disabled by default**)

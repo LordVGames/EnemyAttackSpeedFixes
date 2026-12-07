@@ -8,13 +8,16 @@ This fixes a few enemy attacks not scaling with attack speed:
 - - Rise speed (the titan animation is scaled but not the orb's speed)
 - Stone titan laser tick rate
 - All of the stone titan fixes also apply to Aurelionite
-- Parent's ground slam attack
 - Mithrix's hammer slam
 
 Weirdly enough in vanilla the sound for some of these attacks still scale with attack speed even though the attack itself doesn't, so some of these attacks not actually scaling with attack speed probably wasn't intentional.
 
-This mod also has a change that isn't really a *fix* as much as it is a balance change:
-- Halve the effect of attack speed boosts for the Clay Templar's minigun (**off by default**)
+This mod also has a few related changes that aren't really *fixes* as much as they are balance changes:
+- **(these are all off by default)**
+- Halve the effect of attack speed boosts for the clay templar minigun
+- Make the lunar wisp minigun duration not lower with attack speed
+- - Halve the effect of attack speed boosts for the lunar wisp minigun
+- Make the stone titan laser tick damage not lower with attack speed (now that its laser tick rate can use attack speed)
 
 ## Before
 
