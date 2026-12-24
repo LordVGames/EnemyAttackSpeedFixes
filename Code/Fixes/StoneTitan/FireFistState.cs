@@ -54,6 +54,15 @@ internal static class FireFistState
         .InsertDurationUseAttackSpeedAfter();
 
 
+        // the prediction has to look ahead by the same time as the scaled projectile fuse
+        w.MatchRelaxed(
+            x => x.MatchLdsfld<FireFist>("entryDuration"),
+            x => x.MatchLdsfld<FireFist>("trackingDuration"),
+            x => x.MatchSub() && w.SetCurrentTo(x)
+        ).ThrowIfFailure()
+        .InsertDurationUseAttackSpeedAfter();
+
+
         w.MatchNextRelaxed(
             x => x.MatchLdfld<FireFist>("stopwatch"),
             x => x.MatchLdsfld<FireFist>("entryDuration") && w.SetCurrentTo(x)

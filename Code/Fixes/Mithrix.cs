@@ -47,6 +47,20 @@ internal static class Mithrix
         ).ThrowIfFailure()
         .MakeDurationUseAttackSpeed();
 
+        // phantoms kill themselves after this time, which has to happen before the shortened slam ends
+        w.MatchRelaxed(
+            x => x.MatchLdarg(0),
+            x => x.MatchCallOrCallvirt(out _),
+            x => x.MatchLdsfld<WeaponSlam>("durationBeforePriorityReduces") && w.SetCurrentTo(x)
+        ).ThrowIfFailure()
+        .InsertAfterCurrent(
+            w.Create(OpCodes.Ldarg_0),
+            w.CreateDelegateCall((float phantomDeathTime, WeaponSlam currentSlamState) =>
+            {
+                return Math.Min(phantomDeathTime, WeaponSlam.duration / currentSlamState.attackSpeedStat);
+            })
+        );
+
         w.MatchRelaxed(
             x => x.MatchLdarg(0) && w.SetCurrentTo(x),
             x => x.MatchLdfld<EntityStates.EntityState>("outer"),
